@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IDection">
+<meta property="og:title" content="IDection Audio">
+<meta property="og:description" content="IDection Audio: a music player for Android and iPhone that plays your own music from your phone, your network and your cloud storage, in high resolution and bit-perfect through USB DACs.">
+<meta property="og:url" content="https://idection.com/audio/">
+<meta property="og:image" content="https://idection.com/assets/og_idection.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="IDection Audio: a music player for Android and iPhone that plays your own music from your phone, your network and your cloud storage, in high resolution and bit-perfect through USB DACs.">
+<meta name="robots" content="index,follow">
+<title>IDection Audio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap');
+
+  :root {
+    --bg: #f7f9fb;
+    --surface: #ffffff;
+    --text: #10151c;
+    --text-dim: #55606d;
+    --border: #e1e6ec;
+    --accent: #00798f;
+    --accent-soft: #e3f4f7;
+    --shadow: 0 1px 2px rgba(16, 21, 28, 0.04), 0 8px 24px rgba(16, 21, 28, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a0e14;
+      --surface: #0f151d;
+      --text: #e8edf2;
+      --text-dim: #8a96a3;
+      --border: #242c38;
+      --accent: #00e5ff;
+      --accent-soft: rgba(0, 229, 255, 0.1);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a0e14;
+    --surface: #0f151d;
+    --text: #e8edf2;
+    --text-dim: #8a96a3;
+    --border: #242c38;
+    --accent: #00e5ff;
+    --accent-soft: rgba(0, 229, 255, 0.1);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 "Source Serif 4", Georgia, serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  .mark { width: 56px; height: 56px; }
+  h1, h2, .eyebrow, nav a, .button {
+    font-family: Sora, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .eyebrow { color: var(--text-dim); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 12px 0 8px; }
+  .lede { font-size: 20px; color: var(--text-dim); margin: 0 0 32px; }
+  h2 { font-size: 19px; margin: 0 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 0 0 40px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .card p { margin: 0; color: var(--text-dim); font-size: 16px; }
+  nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 32px; }
+  .button {
+    display: inline-block; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--accent); color: var(--accent);
+  }
+  .button.primary { background: var(--accent); color: var(--bg); }
+  footer { border-top: 1px solid var(--border); padding-top: 20px; color: var(--text-dim); font-size: 15px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <a href="/" aria-label="IDection"><img class="mark" src="/assets/idection_simbolo.svg" alt="" width="56" height="56"></a>
+  <p class="eyebrow">Music player · Android and iPhone</p>
+  <h1>IDection Audio</h1>
+  <p class="lede">Your own music, wherever you keep it — on your phone, on your network or in your cloud storage — played in high resolution, bit-perfect through USB DACs, or sent to the speakers and receivers in your home.</p>
+
+  <nav aria-label="Pages">
+    <a class="button primary" href="privacy">Privacy Policy</a>
+    <a class="button" href="support">Support</a>
+  </nav>
+
+  <section class="grid" aria-label="What it does">
+    <div class="card">
+      <h2>Your sources</h2>
+      <p>Music on the phone, network shares (SMB, WebDAV), DLNA libraries, and your own Dropbox, OneDrive, pCloud or S3-compatible storage, which the app only reads.</p>
+    </div>
+    <div class="card">
+      <h2>High resolution</h2>
+      <p>FLAC, WAV, ALAC and more in high resolution, DSD and SACD discs, and bit-perfect output to USB DACs.</p>
+    </div>
+    <div class="card">
+      <h2>In your home</h2>
+      <p>Send music to DLNA receivers and Chromecast, and with DLNA+ control the receivers on your network: volume, equalizer, inputs and their own queue.</p>
+    </div>
+    <div class="card">
+      <h2>No accounts, no servers</h2>
+      <p>No sign-up, no ads and no tracking. Everything stays on your phone; your music goes straight from where you keep it to where you play it.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Questions or problems: <a href="mailto:support@idection.com">support@idection.com</a> · <a href="privacy">Privacy Policy</a> · <a href="support">Support</a></p>
+    <p>© 2026 <a href="/">IDection SpA</a></p>
+  </footer>
+</main>
+</body>
+</html>
