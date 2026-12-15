@@ -405,11 +405,11 @@
     <div class="masthead-text">
       <span class="eyebrow">Legal document · Android and iPhone app</span>
       <h1>Privacy Policy</h1>
-      <p class="lede">How IDection Audio handles your data when playing music on your Android phone or iPhone, over your network, through a USB DAC, on Chromecast/DLNA, and from your own Dropbox, OneDrive, pCloud or S3-compatible storage (read-only).</p>
+      <p class="lede">How IDection Audio handles your data when playing music on your Android phone or iPhone, over your network, from your own Subsonic or Jellyfin server, through a USB DAC, on Chromecast/DLNA, and from your own Dropbox, OneDrive, pCloud or S3-compatible storage (read-only).</p>
       <div class="meta-row">
         <span><strong>App:</strong> IDection Audio</span>
-        <span><strong>Policy version:</strong> 1.17</span>
-        <span><strong>Last updated:</strong> December 14, 2026</span>
+        <span><strong>Policy version:</strong> 1.18</span>
+        <span><strong>Last updated:</strong> December 15, 2026</span>
       </div>
     </div>
   </div>
@@ -466,6 +466,11 @@
           <div class="dim" data-label="When">Only when you open that source, inside your local network</div>
         </div>
         <div class="summary-row">
+          <div class="label" data-label="Destination">Your Subsonic or Jellyfin server<br><span class="dim">(only if you add one)</span></div>
+          <div data-label="What is sent">Your username and, to sign in, your password: to a Subsonic server, a token computed from it, unless the server only accepts the password itself; to Jellyfin, once, in exchange for a session the server returns. The app then lists your library and reads the tracks you play. It only reads — see §3</div>
+          <div class="dim" data-label="When">When you open that source or play one of its tracks, at the address you entered — inside your network or over the internet</div>
+        </div>
+        <div class="summary-row">
           <div class="label" data-label="Destination">Dropbox<br><span class="dim">(only if you add a Dropbox source)</span></div>
           <div data-label="What is sent">Your sign-in happens on Dropbox's own screen. With <strong>read-only</strong> access limited to <strong>the app's own folder</strong>, the app asks for the list of files in that folder and reads the tracks you play. It never uploads, changes or deletes anything — see §3</div>
           <div class="dim" data-label="When">When you open that source or play one of its tracks</div>
@@ -487,13 +492,13 @@
         </div>
         <div class="summary-row">
           <div class="label" data-label="Destination">Google Play<br><span class="dim">(on Android)</span></div>
-          <div data-label="What is sent">The purchase transaction for Plus or one of its packs, and a check for app updates</div>
-          <div class="dim" data-label="When">The purchase, only if you buy Plus or a pack — Google processes the payment, not us. The update check, each time the app starts</div>
+          <div data-label="What is sent">The purchase transaction for Plus, one of its packs or the 30-day trial, and a check for app updates</div>
+          <div class="dim" data-label="When">The purchase, only if you buy Plus, a pack or the trial — Google processes the payment, not us. The update check, each time the app starts</div>
         </div>
         <div class="summary-row">
           <div class="label" data-label="Destination">Apple App Store<br><span class="dim">(on iPhone)</span></div>
-          <div data-label="What is sent">The purchase transaction for Plus or one of its packs</div>
-          <div class="dim" data-label="When">Only if you buy Plus or a pack, or tap "Restore purchase" — Apple processes the payment, not us</div>
+          <div data-label="What is sent">The purchase transaction for Plus, one of its packs or the 30-day trial</div>
+          <div class="dim" data-label="When">Only if you buy Plus, a pack or the trial, or tap "Restore purchase" — Apple processes the payment, not us</div>
         </div>
         <div class="summary-row">
           <div class="label" data-label="Destination">Google<br><span class="dim">(Google Cast SDK)</span></div>
@@ -518,7 +523,7 @@
       <h2><span class="num">§3</span> Data we collect and why</h2>
 
       <h3>Credentials for your network sources</h3>
-      <p>When you add an SMB or WebDAV connection, we store the alias, host, port, remote folder, and the username/password you enter. They are stored <strong>encrypted in the operating system's secure storage</strong> (Android Keystore on Android, the Keychain on iPhone), only on your phone. They are used solely to connect to THAT server when you choose to play something from it — they never leave your local network toward us or any third party. An S3 source is stored the same way; see "S3-compatible storage" below.</p>
+      <p>When you add an SMB, WebDAV, Subsonic or Jellyfin connection, we store the alias, host, port, remote folder, and the username/password you enter. They are stored <strong>encrypted in the operating system's secure storage</strong> (Android Keystore on Android, the Keychain on iPhone), only on your phone. They are used solely to connect to THAT server when you choose to play something from it — they are sent only to that server, never to us or any third party. An S3 source is stored the same way; see "S3-compatible storage" below.</p>
       <p>If you choose to <strong>export your sources</strong> to a file (to move them to another device), that file contains your passwords, encrypted: with a key built into the app if you leave the file password empty — so anyone with the app could open it — or with a password you choose. The file goes only where you save it, and the app warns you to keep it somewhere safe.</p>
 
       <h3>Usage data and favorites, on the device</h3>
@@ -537,6 +542,7 @@
         <li><strong>Measured network of each DLNA receiver:</strong> how fast data travels from this phone to that receiver. The app measures it by sending the receiver a few seconds of silence, when you connect it (at most once a day) or when you tap "Measure the network" — never while music is playing. It keeps the result, when and how it was taken and, on Android, this phone's own Wi-Fi signal strength at that moment, to tell which side is slow.</li>
         <li><strong>Speed of each source:</strong> how fast each network source or DLNA library delivers your music to this phone, measured with what the app reads anyway to play it. For a DLNA library whose tracks do not pass through the phone, the app reads a small part of a track once a day, and never on mobile data.</li>
         <li><strong>Maximum resolution of each DLNA receiver:</strong> the highest quality the receiver accepted, found by sending it a short test sound when you tap "Test the maximum resolution" or when you send it music.</li>
+        <li><strong>Resolution of what a DLNA receiver is playing:</strong> when the DLNA module shows a track that a receiver is playing from another device or library, and the receiver does not report its resolution, the app reads the first part of that track (at most 64 KB) from the address the receiver is playing, to show its sample rate and bit depth. It is read once and not stored.</li>
       </ul>
       <p>These measurements are shown next to what is playing and in each receiver's details, under DLNA receivers. They are kept <strong>only on your phone</strong> and are never sent to us or to anyone outside your network.</p>
 
@@ -552,6 +558,13 @@
 
       <h3>S3-compatible storage</h3>
       <p>You can add a bucket of an S3-compatible storage service as a source — for example Backblaze B2, Wasabi, Cloudflare R2, IDrive e2, Amazon S3, or your own NAS with S3. You enter its address (endpoint), the bucket, an Access Key ID and its Secret Access Key, and optionally a folder. They are stored <strong>encrypted in Android Keystore</strong> (the Keychain on iPhone), only on your phone, like the credentials of your network sources. The app uses them only to sign its requests to <strong>the address you entered</strong>: the secret key itself is never sent, and nothing reaches us. The app <strong>only reads</strong>: it lists the files of that bucket and folder and reads the tracks you play, so a read-only key is enough — and recommended. Your music travels straight from that service to your phone, in parts as it plays. "Wi-Fi only" applies to S3 sources too.</p>
+
+      <h3>Your Subsonic and Jellyfin servers</h3>
+      <p>You can add your own music server as a source: one that speaks the Subsonic API, or a Jellyfin server. You enter its address, your username and your password; they are stored <strong>encrypted in Android Keystore</strong> (the Keychain on iPhone), only on your phone, like the credentials of your network sources. With a <strong>Subsonic</strong> server, each request carries your username and a token computed from your password with a random value, so the password itself does not travel — unless the server does not accept tokens, in which case the app sends the password itself, as the Subsonic API requires. With <strong>Jellyfin</strong>, the app sends your username and password once to sign in, and then uses the session the server returns; it identifies itself to your server as "IDection Audio", with the name of the phone's operating system and a random identifier created when the app was installed, which Jellyfin shows in its list of devices. The app <strong>only reads</strong>: it lists the artists, albums, folders and tracks of your library and reads the tracks you play, in their original format. It never changes or deletes anything on your server. Your music travels straight from your server to your phone, and nothing reaches us.</p>
+      <p>To show you the Jellyfin servers on your network, the app sends your local network the same question Jellyfin's own apps use ("who is JellyfinServer?") and lists the servers that answer; it stays inside your local network. If your server is reached over the internet, use an <strong>https</strong> address: with http, what travels — including, with Jellyfin and with Subsonic servers that do not accept tokens, your password — is not encrypted, and the app warns you about it.</p>
+
+      <h3>Playlists (M3U/M3U8) and CUE sheets</h3>
+      <p>The app reads the M3U and M3U8 playlists and the CUE sheets in your folders and sources — or a playlist you open with it from another app, on Android — to play the tracks they list; for a playlist from your phone it may look for its tracks in your saved network sources. When you <strong>export a list</strong> (the queue, a folder or a favorites group), the app writes an M3U or M3U8 file with the address of each track: its path on your phone, or the server, shared folder and path of a network source — <strong>never your usernames, passwords or cloud accounts</strong>. The file goes only where you choose to save it, and you delete it like any other file.</p>
 
       <h3>Casting logs (Google Cast SDK)</h3>
       <p>To stream to Chromecast devices, the app uses Google's Cast SDK. <strong>That library, not IDection Audio, sends anonymized logs to Google</strong> about how casting works: device discovery events, casting session events, general information about the phone, and which app is casting. According to Google, these logs contain no identifiers that can be traced back to you, are encrypted in transit, are used only to improve the casting experience, and are kept for a short period before being aggregated. We never receive them, and neither we nor you can turn them off or request their deletion. Details: <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" target="_blank" rel="noopener">Cast SDK data disclosure</a>.</p>
@@ -580,7 +593,7 @@
         <li>We do not access your location — the network permission used to discover Chromecast/DLNA devices is explicitly declared to Android as "never used for location". On iPhone the app asks only for local network access, and never for location.</li>
         <li>We do not read the content of your notifications, even with the access enabled (see above).</li>
         <li>We do not read, index, or upload the content of your music files to any server.</li>
-        <li>We never upload, change or delete anything in your Dropbox, OneDrive, pCloud or S3 storage: the app only reads. In Dropbox and pCloud the access itself is <strong>read-only</strong>, and in Dropbox and OneDrive it is limited to the app's own folder.</li>
+        <li>We never upload, change or delete anything in your Dropbox, OneDrive, pCloud or S3 storage, or on your Subsonic or Jellyfin server: the app only reads. In Dropbox and pCloud the access itself is <strong>read-only</strong>, and in Dropbox and OneDrive it is limited to the app's own folder.</li>
         <li>We do not sell data to anyone, under any circumstances.</li>
       </ul>
     </section>
@@ -593,15 +606,16 @@
         <li><strong>Dropbox (Dropbox, Inc.)</strong> — only if you add a Dropbox source: your phone signs in to Dropbox and reads, with read-only access, the files in the app's own folder. Dropbox handles that data under its own <a href="https://www.dropbox.com/privacy">privacy policy</a>.</li>
         <li><strong>Microsoft OneDrive (Microsoft Corporation)</strong> — only if you add a OneDrive source: your phone signs in to Microsoft and reads the files in the app's own folder. Microsoft handles that data under its own <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a>.</li>
         <li><strong>pCloud (pCloud AG)</strong> — only if you add a pCloud source: your phone signs in to pCloud and, with read-only access, lists the folders of that source and reads the tracks you play. pCloud handles that data under its own <a href="https://www.pcloud.com/privacy_policy/">privacy policy</a>.</li>
+        <li><strong>Your Subsonic or Jellyfin server</strong> — only if you add one: your phone signs in to it, at the address you entered, lists your library and reads the tracks you play. It is your own server, or one run by whoever gave you access to it.</li>
         <li><strong>The S3-compatible storage service you choose</strong> — only if you add an S3 source: your phone sends it requests signed with the key you entered, to list that bucket and read the tracks you play. That service handles that data under its own privacy policy.</li>
-        <li><strong>Apple (App Store), on iPhone</strong> — it processes purchases of Plus and its packs through the App Store. We only receive confirmation that the purchase exists, never your Apple ID, payment method or banking details.</li>
-        <li><strong>Google Play (Google LLC), on Android</strong> — it processes purchases of Plus and its packs through Google Play Billing. We only receive confirmation that the purchase exists, never your payment method or banking details. Each time the app starts it also asks Google Play, on your phone, whether a newer version is available, and Google Play offers to download it; this uses Google Play's in-app updates service and sends no data of ours.</li>
+        <li><strong>Apple (App Store), on iPhone</strong> — it processes purchases of Plus, its packs and the 30-day trial through the App Store. We only receive confirmation that the purchase exists, never your Apple ID, payment method or banking details.</li>
+        <li><strong>Google Play (Google LLC), on Android</strong> — it processes purchases of Plus, its packs and the 30-day trial through Google Play Billing. We only receive confirmation that the purchase exists, never your payment method or banking details. Each time the app starts it also asks Google Play, on your phone, whether a newer version is available, and Google Play offers to download it; this uses Google Play's in-app updates service and sends no data of ours.</li>
         <li><strong>Google (Google Cast SDK)</strong> — it receives the anonymized casting logs described in <a href="#data">§3</a>, collected directly by Google's library. They are not shared with us or with anyone else.</li>
         <li><strong>Other devices on your local network, when this device is a DLNA receiver or library</strong> — while you have "DLNA library" turned on, devices on your local network can browse and play the music in the folders you published. While you have "DLNA receiver" turned on, this device answers a device on your local network that asks for it with its own Wi-Fi signal strength, band (2.4/5/6 GHz) and link speed, so the sending device can show whether the connection is good. It does not include the name of your Wi-Fi network, your location or any identifier, and it stays inside your local network.</li>
         <li><strong>The DLNA receivers on your local network</strong> — the app sends them the commands you give and reads their state, through DLNA/UPnP or the local control interface each receiver exposes. To measure the network or a receiver's maximum resolution, the app sends it a few seconds of silence or a short test sound (see §3). It stays inside your local network.</li>
         <li><strong>Whoever you choose, when sharing the diagnostics log, a DAC report or a DLNA receiver report</strong> — the app opens the system's share sheet and you decide the destination (email, WhatsApp, or another installed app). It is not an automatic submission on our part; see the details in <a href="#data">§3</a>.</li>
       </ul>
-      <div class="callout"><strong>Chromecast and Google Cast are trademarks of Google LLC. Dropbox is a trademark of Dropbox, Inc. OneDrive is a trademark of Microsoft Corporation. pCloud is a trademark of pCloud AG. Amazon S3 is a trademark of Amazon.com, Inc. or its affiliates.</strong> This app uses the public Google Cast SDK to stream to Chromecast devices on your local network, and the public Dropbox, Microsoft Graph and pCloud APIs and the S3 protocol to read your music from them. This app is not affiliated with, sponsored by, or endorsed by Google, Dropbox, Microsoft, pCloud or Amazon.</div>
+      <div class="callout"><strong>Chromecast and Google Cast are trademarks of Google LLC. Dropbox is a trademark of Dropbox, Inc. OneDrive is a trademark of Microsoft Corporation. pCloud is a trademark of pCloud AG. Amazon S3 is a trademark of Amazon.com, Inc. or its affiliates.</strong> Subsonic and Jellyfin are not affiliated with this app and do not provide support for it. This app uses the public Google Cast SDK to stream to Chromecast devices on your local network, and the public Dropbox, Microsoft Graph and pCloud APIs, the S3 protocol and the Subsonic and Jellyfin APIs to read your music from them. This app is not affiliated with, sponsored by, or endorsed by Google, Dropbox, Microsoft, pCloud or Amazon.</div>
     </section>
 
     <section id="permissions">
@@ -613,7 +627,7 @@
             <tr><th>Permission</th><th>What we use it for</th></tr>
           </thead>
           <tbody>
-            <tr><td class="perm-name">INTERNET</td><td>Connecting to your network sources, to your Dropbox, OneDrive, pCloud or S3 storage when you add them and to Chromecast/DLNA.</td></tr>
+            <tr><td class="perm-name">INTERNET</td><td>Connecting to your network sources, to your Subsonic or Jellyfin server, to your Dropbox, OneDrive, pCloud or S3 storage when you add them and to Chromecast/DLNA.</td></tr>
             <tr><td class="perm-name">ACCESS_WIFI_STATE / ACCESS_NETWORK_STATE</td><td>Knowing whether a network is available before trying to connect, and showing this device's Wi-Fi signal strength, band and link speed in the connectivity details of DLNA receivers and next to the measured network of each receiver. The app does not read the name of your Wi-Fi network.</td></tr>
             <tr><td class="perm-name">CHANGE_WIFI_MULTICAST_STATE</td><td>Discovering DLNA receivers and libraries on your local network, and being visible as a receiver or library when you turn that mode on (SSDP protocol).</td></tr>
             <tr><td class="perm-name">NEARBY_WIFI_DEVICES</td><td>Discovering nearby Chromecast devices. Explicitly declared as <em>never used for location</em>.</td></tr>
@@ -642,7 +656,7 @@
             <tr><th>Permission or capability</th><th>What we use it for</th></tr>
           </thead>
           <tbody>
-            <tr><td class="perm-name">Local Network</td><td>Connecting to your network sources and to Chromecast/DLNA devices, and being visible as a DLNA receiver or library when you turn that on. iOS asks you the first time. It is not used for location.</td></tr>
+            <tr><td class="perm-name">Local Network</td><td>Connecting to your network sources and to Chromecast/DLNA devices, finding the Jellyfin servers on your network, and being visible as a DLNA receiver or library when you turn that on. iOS asks you the first time. It is not used for location.</td></tr>
             <tr><td class="perm-name">Multicast Networking</td><td>A capability Apple grants to apps that need it, here to discover DLNA receivers and libraries on your local network (SSDP protocol). It does not give access to anything outside your local network.</td></tr>
             <tr><td class="perm-name">Photos</td><td>Only to pick a cover image for an SACD disc, when you tap "Choose image". iOS asks you before the app can open your photos, and only the image you pick is copied.</td></tr>
             <tr><td class="perm-name">Background audio</td><td>Keeping playback going when you lock the iPhone or switch apps, and serving music to a receiver while it plays.</td></tr>
@@ -656,7 +670,7 @@
     <section id="security">
       <h2><span class="num">§6</span> Security</h2>
       <p>Every credential (network sources) is stored encrypted using <code>flutter_secure_storage</code>, backed by the operating system's own Android Keystore — the same mechanism banking apps use to protect sensitive data on the device. They are never stored in plain text, nor in the local database. They only leave that secure storage if you export your sources yourself, and then the file is encrypted (see <a href="#data">§3</a>).</p>
-      <p>Your Dropbox, OneDrive and pCloud sign-ins and your S3 keys are kept the same way, encrypted in Android Keystore. None of them is ever sent to us.</p>
+      <p>Your Dropbox, OneDrive and pCloud sign-ins, your S3 keys and the passwords of your Subsonic and Jellyfin servers are kept the same way, encrypted in Android Keystore. None of them is ever sent to us. With Samba (SMB), the connection is encrypted whenever your server requires it.</p>
       <p>The app also opts out of Android's cloud backup, so its data — settings, history, favorites, and credentials — is not copied to the backup of your Google account.</p>
       <p><strong>On iPhone</strong>, the same library keeps every credential, your Dropbox, OneDrive and pCloud sign-ins and your S3 keys in the <strong>iOS Keychain</strong>, encrypted by the system. Like the data of any app, the app's data can be part of the backup of your iPhone (iCloud or your computer), which is yours and under your control; none of it is ever sent to us.</p>
     </section>
@@ -670,6 +684,7 @@
         <li><strong>A OneDrive source:</strong> delete it in Sources. Deleting the last source of an account also deletes that account's sign-in from your phone. To revoke the app's access completely, use <a href="https://account.live.com/consent/Manage">Microsoft account → Apps and services</a>. Nothing in your OneDrive is deleted when you delete a source.</li>
         <li><strong>A pCloud source:</strong> delete it in Sources. Deleting the last source of an account also deletes that account's sign-in from your phone. To revoke the app's access completely, remove IDection Audio from the apps connected to your pCloud account, in your pCloud account settings. Nothing in your pCloud is deleted when you delete a source.</li>
         <li><strong>An S3 source:</strong> delete it in Sources; its keys are deleted from your phone with it. To revoke them completely, delete or disable the key in your storage service. Nothing in your bucket is deleted when you delete a source.</li>
+        <li><strong>A Subsonic or Jellyfin source:</strong> delete it in Sources; its username and password are deleted from your phone with it. Jellyfin also lists IDection Audio among the devices of your account, where you can remove it. Nothing on your server is deleted when you delete a source.</li>
         <li><strong>The cover image you picked for an SACD disc:</strong> "Remove cover art", in that disc's window under Sources.</li>
         <li><strong>The cache of downloaded files</strong> (including the tracks extracted from SACD discs): the "Cache" card on the Home screen, under System.</li>
         <li><strong>The diagnostics log:</strong> the delete icon on the Home screen, under System → Diagnostics. In any case, entries older than 30 days are deleted automatically.</li>
@@ -680,9 +695,9 @@
 
     <section id="purchases">
       <h2><span class="num">§8</span> Purchases: Plus and its packs</h2>
-      <p>IDection Audio works fully and <strong>without ads</strong> in its free mode: all audio, high resolution included, except DSD and SACD (also over DoP), the equalizer, favorites, the music on your phone, and two DLNA connectors — one library and one player, either using them on your network (as a client) or publishing this device as one (as a server).</p>
-      <p><strong>30-day free trial.</strong> Output to a USB DAC (direct USB bit-perfect output on Android; each track at its original sample rate on iPhone), gapless playback (on Android), the DLNA module (control of your DLNA receivers, see "Your DLNA receivers") and Samba (SMB) network sources can be tried free for 30 days, with one trial for all of them. It can be started until January 29, 2027, and it ends on February 28, 2027 at the latest, on Android and on iPhone. After it, bit-perfect and gapless playback come with Plus Hi-Res, the DLNA module with Plus Cast and Samba with Plus Sources (or all of them with Plus); a Samba source you added stays saved, locked until then. On Android, the app keeps the trial's start date on your phone. On iPhone, the trial is a zero-price purchase in the App Store, and the app reads its date from the App Store. Nothing about the trial is sent to us.</p>
-      <p><strong>Plus</strong> is a one-time purchase — it is not a subscription and it is never charged on a recurring basis. It unlocks everything: <strong>Cast</strong> (streaming to Chromecast and unlimited DLNA connectors), <strong>Hi-Res</strong> (playing DSD audio — DSF, DFF and SACD discs in ISO —, also over DoP to your USB DAC, the USB DAC output, and gapless playback on Android) and <strong>Sources</strong> (network sources: SMB/Samba and WebDAV; read-only cloud sources: Dropbox, OneDrive, pCloud and S3-compatible storage).</p>
+      <p>IDection Audio works fully and <strong>without ads</strong> in its free mode: all audio except DSD and SACD (also over DoP) — on Android, high-resolution tracks play in CD quality, on the phone and on receivers; on iPhone, at their original resolution —, the equalizer, favorites, playlists and CUE sheets, the music on your phone, and two DLNA connectors — one library and one player, either using them on your network (as a client) or publishing this device as one (as a server).</p>
+      <p><strong>30-day trial.</strong> Original resolution (on Android), output to a USB DAC (direct USB bit-perfect output on Android; each track at its original sample rate on iPhone), gapless playback (on Android), the DLNA module (control of your DLNA receivers, see "Your DLNA receivers") and Samba (SMB) network sources can be tried for 30 days, with one trial for all of them. On Android the trial is a one-time purchase in Google Play at the minimum price Google Play allows in your country, because Google Play does not sell anything at no cost; on iPhone it is a zero-price purchase in the App Store. It starts when you buy it and lasts 30 days. After it, original resolution, bit-perfect and gapless playback come with Plus Hi-Res, the DLNA module with Plus Cast and Samba with Plus Sources (or all of them with Plus); a Samba source you added stays saved, locked until then. The app reads the date of the trial purchase from Google Play or the App Store, to count the 30 days on your phone. Nothing about the trial is sent to us.</p>
+      <p><strong>Plus</strong> is a one-time purchase — it is not a subscription and it is never charged on a recurring basis. It unlocks everything: <strong>Cast</strong> (streaming to Chromecast, unlimited DLNA connectors — using them or publishing this device as one — and the DLNA module), <strong>Hi-Res</strong> (original resolution on Android, playing DSD audio — DSF, DFF and SACD discs in ISO —, also over DoP to your USB DAC, the USB DAC output, and gapless playback on Android) and <strong>Sources</strong> (network sources: SMB/Samba and WebDAV; your Subsonic and Jellyfin servers; read-only cloud sources: Dropbox, OneDrive, pCloud and S3-compatible storage).</p>
       <p>The same features are also sold as three packs — <strong>Plus Cast</strong>, <strong>Plus Hi-Res</strong> and <strong>Plus Sources</strong> —, each a one-time purchase too, all three at the same price, so that together they cost no more than Plus. Buying Plus or a pack only unlocks features in the app; nothing about it is sent to us.</p>
       <p>On Android purchases are processed entirely through Google Play Billing; you can restore them on any device where you sign in with the same Google account, using the "Restore purchase" button on the Plus screen. If you have a promo code, you redeem it in Google Play like any promo code. On iPhone they are processed entirely through the App Store; "Restore purchase" restores them on any iPhone signed in with the same Apple ID.</p>
     </section>
@@ -692,7 +707,7 @@
       <p>IDection Audio is not directed at children under 13 and does not knowingly collect data from children.</p>
       <p>As explained in <a href="#data">§3</a>, the app has no server of its own: we keep no copy of credentials anywhere we can access. So if a child in your care used the app, the most effective step is not to write to us, but rather:</p>
       <ul>
-        <li><strong>Credentials for a network source (SMB/WebDAV):</strong> they live encrypted only on that phone. Uninstalling the app deletes them completely, or you can change the password of that server directly.</li>
+        <li><strong>Credentials for a network source (SMB, WebDAV, Subsonic, Jellyfin):</strong> they live encrypted only on that phone. Uninstalling the app deletes them completely, or you can change the password of that server directly.</li>
       </ul>
       <p>If instead you wrote to us directly (for example, by email, sharing personal information or a DAC report), we can delete that specific communication on request: <a href="mailto:support@idection.com">support@idection.com</a>.</p>
     </section>
@@ -701,6 +716,7 @@
       <h2><span class="num">§10</span> Changes to this policy</h2>
       <p>If we change what data we collect or how we use it, we will update this same page and the date in the header. Important changes (for example, adding a new type of data shared with a third party) will also be announced inside the app.</p>
       <ul>
+        <li><strong>Version 1.18 (December 15, 2026):</strong> your own Subsonic and Jellyfin servers can be added as sources — their credentials are stored encrypted on your phone and sent only to that server, and the app only reads. The app plays M3U/M3U8 playlists and CUE sheets, and the lists you export contain no usernames or passwords. To show the resolution of what a receiver is playing, the DLNA module may read the beginning of that track. On Android, the free mode plays high-resolution tracks in CD quality, and the 30-day trial is a one-time purchase at the minimum price, with no start deadline; on iPhone it stays free. Nothing new is sent to us.</li>
         <li><strong>Version 1.17 (December 14, 2026):</strong> gapless playback on Android — each track starts right where the previous one ends, with no silence — is part of the free trial and of Plus Hi-Res. Its setting stays on your phone, like the others. Nothing new is sent to us.</li>
         <li><strong>Version 1.16 (December 12, 2026):</strong> the free trial again includes the DLNA module, which controls your DLNA receivers, besides USB DAC output and Samba; after it, the DLNA module comes with Plus Cast. Nothing new is sent to us.</li>
         <li><strong>Version 1.15 (December 12, 2026):</strong> the sections on your DLNA receivers, the free trial and Plus Cast are worded more simply, with no change in what the app does or keeps. Nothing new is sent to us.</li>
@@ -739,7 +755,7 @@
 
 <footer>
   <hr class="rule">
-  <p>IDection Audio — Privacy Policy · Version 1.17 · December 14, 2026</p>
+  <p>IDection Audio — Privacy Policy · Version 1.18 · December 15, 2026</p>
 </footer>
 </body>
 </html>
