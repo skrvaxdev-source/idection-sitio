@@ -408,7 +408,7 @@
       <p class="lede">How IDection Audio handles your data when playing music on your Android phone or iPhone, over your network, from your own Subsonic or Jellyfin server, through a USB DAC, on Chromecast/DLNA, and from your own Dropbox, OneDrive, pCloud or S3-compatible storage (read-only).</p>
       <div class="meta-row">
         <span><strong>App:</strong> IDection Audio</span>
-        <span><strong>Policy version:</strong> 1.19</span>
+        <span><strong>Policy version:</strong> 1.20</span>
         <span><strong>Last updated:</strong> December 16, 2026</span>
       </div>
     </div>
@@ -535,6 +535,7 @@
 
       <h3>Your DLNA receivers</h3>
       <p>The app can talk directly to the DLNA receivers on your local network to show what they are playing and to control them. Besides standard DLNA/UPnP, to offer a receiver's equalizer, inputs, sleep timer or its own queue, the app may use the local control interface that the receiver itself exposes on your network (over HTTP or TCP). The app recognizes the receiver's family from what the receiver reports, and keeps on your phone which family it uses and which features it didn't answer, so they are not offered again; if a receiver asks for a PIN and you enter one, it is also kept on your phone, for that receiver only. All of this stays inside your local network and on your phone: nothing is sent to us or to anyone outside your network.</p>
+      <p>When a DLNA receiver is playing what another phone with IDection Audio is sending to it, the DLNA module asks that phone for its queue — which track is playing, and the titles, artists and covers of the tracks in it — to show it and to offer previous, next and playing one of those tracks; that phone has to allow it (see "Another phone with IDection Audio" in §4). The app finds that phone from the address the receiver is playing or, when that address does not tell, by asking your local network which phone with IDection Audio is sending (SSDP protocol). Nothing of it is stored, and it stays inside your local network.</p>
 
       <h3>Network and resolution measurements, on your phone</h3>
       <p>To show you whether your network can keep up with what is playing, and what each receiver can play, the app takes some measurements <strong>inside your local network only</strong>:</p>
@@ -612,6 +613,7 @@
         <li><strong>Google Play (Google LLC), on Android</strong> — it processes purchases of Plus, its packs and the 30-day trial through Google Play Billing. We only receive confirmation that the purchase exists, never your payment method or banking details. Each time the app starts it also asks Google Play, on your phone, whether a newer version is available, and Google Play offers to download it; this uses Google Play's in-app updates service and sends no data of ours.</li>
         <li><strong>Google (Google Cast SDK)</strong> — it receives the anonymized casting logs described in <a href="#data">§3</a>, collected directly by Google's library. They are not shared with us or with anyone else.</li>
         <li><strong>Other devices on your local network, when this device is a DLNA receiver or library</strong> — while you have "DLNA library" turned on, devices on your local network can browse and play the music in the folders you published. While you have "DLNA receiver" turned on, this device answers a device on your local network that asks for it with its own Wi-Fi signal strength, band (2.4/5/6 GHz) and link speed, so the sending device can show whether the connection is good. It does not include the name of your Wi-Fi network, your location or any identifier, and it stays inside your local network.</li>
+        <li><strong>Another phone with IDection Audio on your local network, while you send music to a DLNA receiver</strong> — while you have a DLNA receiver selected and "Let another phone control what I send" is on (Settings › DLNA receivers; it is on by default), this phone answers another phone with IDection Audio that is looking at that receiver in its DLNA module: it shows it this phone's name, which track is playing, the titles, artists and covers of the tracks in your queue and your shuffle and repeat settings, and accepts previous, next or playing one of those tracks, as if you tapped it in Audio (not while you have the controls locked). It only answers a phone that shows it the exact address of what that receiver is playing, and only about what this phone sent to it; it gives no access to your files, sources or passwords. When that address does not tell where to ask, the other phone asks your local network (SSDP protocol), and this phone answers only that question. It stays inside your local network.</li>
         <li><strong>The DLNA receivers on your local network</strong> — the app sends them the commands you give and reads their state, through DLNA/UPnP or the local control interface each receiver exposes. To measure the network or a receiver's maximum resolution, the app sends it a few seconds of silence or a short test sound (see §3). It stays inside your local network.</li>
         <li><strong>Whoever you choose, when sharing the diagnostics log, a DAC report or a DLNA receiver report</strong> — the app opens the system's share sheet and you decide the destination (email, WhatsApp, or another installed app). It is not an automatic submission on our part; see the details in <a href="#data">§3</a>.</li>
       </ul>
@@ -629,7 +631,7 @@
           <tbody>
             <tr><td class="perm-name">INTERNET</td><td>Connecting to your network sources, to your Subsonic or Jellyfin server, to your Dropbox, OneDrive, pCloud or S3 storage when you add them and to Chromecast/DLNA.</td></tr>
             <tr><td class="perm-name">ACCESS_WIFI_STATE / ACCESS_NETWORK_STATE</td><td>Knowing whether a network is available before trying to connect, and showing this device's Wi-Fi signal strength, band and link speed in the connectivity details of DLNA receivers and next to the measured network of each receiver. The app does not read the name of your Wi-Fi network.</td></tr>
-            <tr><td class="perm-name">CHANGE_WIFI_MULTICAST_STATE</td><td>Discovering DLNA receivers and libraries on your local network, and being visible as a receiver or library when you turn that mode on (SSDP protocol).</td></tr>
+            <tr><td class="perm-name">CHANGE_WIFI_MULTICAST_STATE</td><td>Discovering DLNA receivers and libraries on your local network, being visible as a receiver or library when you turn that mode on, and finding or answering another phone with IDection Audio that controls what you send to a DLNA receiver (SSDP protocol).</td></tr>
             <tr><td class="perm-name">NEARBY_WIFI_DEVICES</td><td>Discovering nearby Chromecast devices. Explicitly declared as <em>never used for location</em>.</td></tr>
             <tr><td class="perm-name">READ_MEDIA_AUDIO</td><td>Seeing and playing the music files on your phone or SD card, in the folders you choose. The app does not ask for access to your photos or videos.</td></tr>
             <tr><td class="perm-name">READ_EXTERNAL_STORAGE</td><td>The same, on Android versions before 13, where the separate audio permission does not exist yet.</td></tr>
@@ -656,8 +658,8 @@
             <tr><th>Permission or capability</th><th>What we use it for</th></tr>
           </thead>
           <tbody>
-            <tr><td class="perm-name">Local Network</td><td>Connecting to your network sources and to Chromecast/DLNA devices, finding the Jellyfin servers on your network, and being visible as a DLNA receiver or library when you turn that on. iOS asks you the first time. It is not used for location.</td></tr>
-            <tr><td class="perm-name">Multicast Networking</td><td>A capability Apple grants to apps that need it, here to discover DLNA receivers and libraries on your local network (SSDP protocol). It does not give access to anything outside your local network.</td></tr>
+            <tr><td class="perm-name">Local Network</td><td>Connecting to your network sources and to Chromecast/DLNA devices, finding the Jellyfin servers on your network, being visible as a DLNA receiver or library when you turn that on, and finding or answering another phone with IDection Audio that controls what you send to a DLNA receiver. iOS asks you the first time. It is not used for location.</td></tr>
+            <tr><td class="perm-name">Multicast Networking</td><td>A capability Apple grants to apps that need it, here to discover DLNA receivers and libraries on your local network, and to find or answer another phone with IDection Audio that controls what you send to a DLNA receiver (SSDP protocol). It does not give access to anything outside your local network.</td></tr>
             <tr><td class="perm-name">Photos</td><td>Only to pick a cover image for an SACD disc, when you tap "Choose image". iOS asks you before the app can open your photos, and only the image you pick is copied.</td></tr>
             <tr><td class="perm-name">Background audio</td><td>Keeping playback going when you lock the iPhone or switch apps, and serving music to a receiver while it plays.</td></tr>
             <tr><td class="perm-name">Files (the app's folder)</td><td>Your music on the iPhone lives in Files › On My iPhone › IDection Audio, the app's own folder. The app does not read any other folder of yours.</td></tr>
@@ -716,6 +718,7 @@
       <h2><span class="num">§10</span> Changes to this policy</h2>
       <p>If we change what data we collect or how we use it, we will update this same page and the date in the header. Important changes (for example, adding a new type of data shared with a third party) will also be announced inside the app.</p>
       <ul>
+        <li><strong>Version 1.20 (December 16, 2026):</strong> the DLNA module can show the queue of another phone with IDection Audio that is sending to a DLNA receiver, with previous and next; and while you send to a DLNA receiver, your phone answers such a phone if "Let another phone control what I send" is on (it is on by default). It stays inside your local network. Nothing new is sent to us.</li>
         <li><strong>Version 1.19 (December 16, 2026):</strong> Subsonic and Jellyfin servers join the 30-day trial, besides Samba; after it, they come with Plus Sources. Wording: the free mode on Android is described as standard resolution (44.1 / 48 kHz, 16-bit), and the original resolution of Plus Hi-Res and of the trial is called native playback. Nothing changes in what the app collects, stores or sends.</li>
         <li><strong>Version 1.18 (December 15, 2026):</strong> your own Subsonic and Jellyfin servers can be added as sources — their credentials are stored encrypted on your phone and sent only to that server, and the app only reads. The app plays M3U/M3U8 playlists and CUE sheets, and the lists you export contain no usernames or passwords. To show the resolution of what a receiver is playing, the DLNA module may read the beginning of that track. On Android, the free mode plays high-resolution tracks in CD quality, and the 30-day trial is a one-time purchase at the minimum price, with no start deadline; on iPhone it stays free. Nothing new is sent to us.</li>
         <li><strong>Version 1.17 (December 14, 2026):</strong> gapless playback on Android — each track starts right where the previous one ends, with no silence — is part of the free trial and of Plus Hi-Res. Its setting stays on your phone, like the others. Nothing new is sent to us.</li>
@@ -756,7 +759,7 @@
 
 <footer>
   <hr class="rule">
-  <p>IDection Audio — Privacy Policy · Version 1.19 · December 16, 2026</p>
+  <p>IDection Audio — Privacy Policy · Version 1.20 · December 16, 2026</p>
 </footer>
 </body>
 </html>
